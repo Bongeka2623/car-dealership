@@ -1,0 +1,698 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-dashboard {
+    min-height: 100vh;
+    background: #f5f5f5;
+    display: flex;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #171717;
+    color: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.admin-logo {
+    padding: 30px 25px;
+    border-bottom: 1px solid #303030;
+}
+
+.admin-logo h2 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-logo p {
+    color: #d71920;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.admin-nav {
+    padding: 25px 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #bdbdbd;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.admin-nav a:hover {
+    background: #2a2a2a;
+    color: #ffffff;
+}
+
+.admin-nav a.active {
+    background: #d71920;
+    color: #ffffff;
+}
+
+.admin-nav a span {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.admin-sidebar-bottom {
+    padding-bottom: 20px;
+}
+
+.admin-logout {
+    width: calc(100% - 30px);
+    margin: 0 15px;
+    padding: 13px 15px;
+    border: 1px solid #444444;
+    background: transparent;
+    color: #cccccc;
+    border-radius: 5px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-logout span {
+    margin-right: 12px;
+}
+
+.admin-logout:hover {
+    background: #d71920;
+    border-color: #d71920;
+    color: #ffffff;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.admin-main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-header {
+    min-height: 85px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 35px;
+}
+
+.admin-header h1 {
+    margin: 0 0 5px;
+    font-size: 25px;
+    color: #171717;
+}
+
+.admin-header p {
+    margin: 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+.admin-header p strong {
+    color: #333333;
+}
+
+.admin-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.refresh-button {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    color: #333333;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.refresh-button:hover {
+    border-color: #d71920;
+    color: #d71920;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.admin-error {
+    margin: 25px 35px 0;
+    background: #fdeaea;
+    color: #b51218;
+    border: 1px solid #f1c7c7;
+    padding: 13px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.admin-loading {
+    padding: 60px 35px;
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    padding: 30px 35px 0;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 105px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 8px;
+    background: #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.stat-card p {
+    margin: 0 0 5px;
+    color: #888888;
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 24px;
+}
+
+
+/* =========================
+   DASHBOARD SECTIONS
+========================= */
+
+.dashboard-section {
+    margin: 25px 35px 0;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #222222;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.quick-actions button {
+    min-height: 80px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: #333333;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quick-actions button:hover {
+    border-color: #d71920;
+    background: #ffffff;
+}
+
+.quick-actions button > span {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    background: #eeeeee;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.quick-actions button:hover > span {
+    background: #fdeaea;
+}
+
+.quick-actions button div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.quick-actions button strong {
+    font-size: 12px;
+    color: #222222;
+}
+
+.quick-actions button small {
+    color: #999999;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+
+/* =========================
+   VIEW ALL BUTTON
+========================= */
+
+.view-all-button {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    color: #333333;
+    padding: 8px 13px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.view-all-button:hover {
+    border-color: #d71920;
+    color: #d71920;
+}
+
+
+/* =========================
+   VEHICLE LIST
+========================= */
+
+.vehicle-overview {
+    width: 100%;
+}
+
+.dashboard-vehicle-list {
+    width: 100%;
+}
+
+.dashboard-vehicle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.dashboard-vehicle:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.vehicle-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vehicle-info img,
+.vehicle-placeholder {
+    width: 65px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #eeeeee;
+}
+
+.vehicle-placeholder {
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.vehicle-info h3 {
+    font-size: 13px;
+    color: #222222;
+    margin-bottom: 5px;
+}
+
+.vehicle-info p {
+    font-size: 11px;
+    color: #999999;
+}
+
+.vehicle-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+.vehicle-price strong {
+    color: #222222;
+    font-size: 13px;
+}
+
+.status {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.available {
+    background: #e9f7ed;
+    color: #238b45;
+}
+
+.status.sold {
+    background: #fdeaea;
+    color: #d71920;
+}
+
+.status.reserved {
+    background: #fff3df;
+    color: #bd7410;
+}
+
+.status.pending {
+    background: #eeeeee;
+    color: #666666;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.empty-state h3 {
+    color: #333333;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.empty-state p {
+    color: #999999;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.empty-state button {
+    background: #d71920;
+    border: none;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.empty-state button:hover {
+    background: #b51218;
+}
+
+
+/* =========================
+   SYSTEM STATUS
+========================= */
+
+.system-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    background: #238b45;
+    border-radius: 50%;
+}
+
+.status-item > div {
+    flex: 1;
+}
+
+.status-item strong {
+    display: block;
+    color: #333333;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.status-item p {
+    color: #999999;
+    font-size: 11px;
+}
+
+.online {
+    color: #238b45;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .admin-sidebar {
+        width: 210px;
+    }
+
+    .admin-main {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-header {
+        padding: 20px;
+    }
+
+    .dashboard-section {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .dashboard-stats {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .admin-error {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .admin-dashboard {
+        display: block;
+    }
+
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-logo {
+        padding: 20px;
+    }
+
+    .admin-nav {
+        padding: 15px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .admin-nav a {
+        margin-bottom: 0;
+        padding: 10px 12px;
+    }
+
+    .admin-sidebar-bottom {
+        padding-bottom: 15px;
+    }
+
+    .admin-logout {
+        margin: 0 15px;
+        width: calc(100% - 30px);
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        padding: 20px 20px 0;
+    }
+
+    .dashboard-section {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-vehicle {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .vehicle-price {
+        text-align: right;
+    }
+
+    .vehicle-info {
+        min-width: 0;
+    }
+
+    .vehicle-info h3 {
+        word-break: break-word;
+    }
+}

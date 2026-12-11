@@ -1,0 +1,516 @@
+* {
+    box-sizing: border-box;
+}
+
+.admin-sales-page {
+    min-height: 100vh;
+    background: #f5f6f8;
+    color: #222;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.admin-logo h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.admin-logo span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-sidebar nav a {
+    text-decoration: none;
+    color: #d1d5db;
+    padding: 12px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.admin-sidebar nav a:hover {
+    background: #1f2937;
+    color: white;
+}
+
+.admin-sidebar nav a.active {
+    background: #d71920;
+    color: white;
+}
+
+.logout-button {
+    margin-top: auto;
+    border: none;
+    background: #374151;
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-button:hover {
+    background: #4b5563;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.admin-sales-content {
+    margin-left: 240px;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+.sales-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.sales-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #111827;
+}
+
+.sales-header p {
+    margin-top: 7px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.add-sale-button {
+    border: none;
+    background: #d71920;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-sale-button:hover {
+    background: #b91c1c;
+}
+
+/* ================================
+   SUMMARY CARDS
+================================ */
+
+.sales-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.sales-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 22px;
+}
+
+.sales-card span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.sales-card strong {
+    font-size: 24px;
+    color: #111827;
+}
+
+/* ================================
+   SEARCH
+================================ */
+
+.sales-tools {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+}
+
+.sales-tools input {
+    width: 100%;
+    max-width: 450px;
+    padding: 11px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+.sales-tools input:focus {
+    border-color: #d71920;
+}
+
+/* ================================
+   TABLE
+================================ */
+
+.sales-table-container {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    overflow-x: auto;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sales-table th {
+    text-align: left;
+    background: #f9fafb;
+    padding: 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sales-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.sales-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.sales-table td strong {
+    display: block;
+    color: #111827;
+}
+
+.sales-table td small {
+    display: block;
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.payment-badge {
+    display: inline-block;
+    background: #f3f4f6;
+    color: #374151;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.sale-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.view-button,
+.delete-button {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.view-button {
+    background: #111827;
+    color: white;
+}
+
+.view-button:hover {
+    background: #374151;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+/* ================================
+   EMPTY / LOADING MESSAGE
+================================ */
+
+.sales-message {
+    text-align: center;
+    padding: 70px 20px;
+    color: #6b7280;
+}
+
+.sales-message h3 {
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+/* ================================
+   MODAL
+================================ */
+
+.sales-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.sales-modal {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 22px;
+}
+
+.modal-header p {
+    margin-top: 5px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.close-modal {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #6b7280;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #111827;
+}
+
+/* ================================
+   FORM
+================================ */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 11px 12px;
+    font-size: 14px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d71920;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* ================================
+   MODAL BUTTONS
+================================ */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.save-button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-button {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.cancel-button:hover {
+    background: #d1d5db;
+}
+
+.save-button {
+    background: #d71920;
+    color: white;
+    font-weight: 600;
+}
+
+.save-button:hover {
+    background: #b91c1c;
+}
+
+.save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ================================
+   SALE DETAILS
+================================ */
+
+.sale-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.detail-section {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.detail-section h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.detail-section p {
+    margin: 7px 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.detail-section strong {
+    color: #111827;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+
+    .sales-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .admin-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .logout-button {
+        margin-top: 20px;
+    }
+
+    .admin-sales-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .sales-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .sales-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .sale-details {
+        grid-template-columns: 1fr;
+    }
+
+}

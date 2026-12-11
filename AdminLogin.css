@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+
+.admin-login-page {
+  min-height: 100vh;
+
+  background: #171717;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 25px;
+}
+
+
+.admin-login-card {
+  width: 100%;
+
+  max-width: 430px;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  padding: 40px;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+
+.admin-login-header {
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+
+.admin-login-label {
+  color: #d71920;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 12px;
+}
+
+
+.admin-login-header h1 {
+  color: #171717;
+
+  font-size: 32px;
+
+  margin-bottom: 10px;
+}
+
+
+.admin-login-header p:last-child {
+  color: #777777;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+.admin-login-error {
+  background: #fdeaea;
+
+  color: #b51218;
+
+  border: 1px solid #f3caca;
+
+  padding: 13px;
+
+  border-radius: 5px;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  margin-bottom: 20px;
+}
+
+
+.admin-form-group {
+  margin-bottom: 20px;
+}
+
+
+.admin-form-group label {
+  display: block;
+
+  color: #333333;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  margin-bottom: 7px;
+}
+
+
+.admin-form-group input {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  border: 1px solid #dddddd;
+
+  border-radius: 5px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  background: #ffffff;
+}
+
+
+.admin-form-group input:focus {
+  border-color: #d71920;
+
+  box-shadow:
+    0 0 0 2px rgba(215, 25, 32, 0.08);
+}
+
+
+.admin-login-button {
+  width: 100%;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #d71920;
+
+  color: #ffffff;
+
+  padding: 14px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  transition: 0.2s ease;
+}
+
+
+.admin-login-button:hover {
+  background: #b51218;
+}
+
+
+.admin-login-button:disabled {
+  background: #999999;
+
+  cursor: not-allowed;
+}
+
+
+.admin-login-footer {
+  text-align: center;
+
+  margin-top: 30px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+
+.admin-login-footer p {
+  color: #333333;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  margin-bottom: 5px;
+}
+
+
+.admin-login-footer span {
+  color: #999999;
+
+  font-size: 11px;
+}
+
+
+@media (max-width: 500px) {
+
+  .admin-login-page {
+    padding: 15px;
+  }
+
+  .admin-login-card {
+    padding: 30px 22px;
+  }
+
+  .admin-login-header h1 {
+    font-size: 28px;
+  }
+
+}
